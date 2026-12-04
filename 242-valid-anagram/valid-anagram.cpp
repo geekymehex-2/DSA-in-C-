@@ -2,14 +2,14 @@ class Solution {
 public:
     bool isAnagram(string s, string t) {
         if(s.size() != t.size()) return false;
-        unordered_map<char,int> map1;
-        unordered_map<char,int> map2;
-        for(char ele : s){
-            map1[ele]++;
+        unordered_map<char,int> map;
+        for(char c:s){
+            map[c]++;
         }
-        for(char ele : t){
-            map2[ele]++;
+        for(char c:t){
+            map[c]--;
+            if(map[c] == 0) map.erase(c);
         }
-        return map1==map2;
+        return (map.size()==0);
     }
 };
