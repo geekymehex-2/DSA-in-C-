@@ -3,6 +3,7 @@
 class Solution {
 public:
     Node* copyRandomList(Node* head) {
+        // Method-1(HashMap)
         Node* t1 = head;
         Node* dummy = new Node(-1);
         Node* t2 = dummy;
