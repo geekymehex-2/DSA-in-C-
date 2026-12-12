@@ -1,13 +1,13 @@
 
 class Solution {
 public:
-    int findMaxDistance(unordered_map<TreeNode*,TreeNode*> &map,TreeNode* target){
+    int findDist(unordered_map<TreeNode*,TreeNode*> &map,TreeNode* target){
         queue<TreeNode*> q;
         q.push(target);
         unordered_map<TreeNode*,int> visited;
         visited[target] = 1;
         int maxi = 0;
-        while(q.size() > 0){
+        while(q.size()>0){
             int sz = q.size();
             int flag = 0;
             for(int i=0;i<sz;i++){
@@ -15,7 +15,7 @@ public:
                 q.pop();
                 if(node->left && !visited[node->left]){
                     flag = 1;
-                    visited[node->left]  = 1;
+                    visited[node->left] = 1;
                     q.push(node->left);
                 }
                 if(node->right && !visited[node->right]){
@@ -24,7 +24,7 @@ public:
                     q.push(node->right);
                 }
                 if(map[node] && !visited[map[node]]){
-                    flag  = 1;
+                    flag = 1;
                     visited[map[node]] = 1;
                     q.push(map[node]);
                 }
@@ -33,11 +33,10 @@ public:
         }
         return maxi;
     }
-
-    TreeNode* bfsToMapParents(TreeNode* root,unordered_map<TreeNode*,TreeNode*> &map,int start){
+    TreeNode* bfsToMapParent(TreeNode* root,unordered_map<TreeNode*,TreeNode*> &map,int start){
         queue<TreeNode*> q;
         q.push(root);
-        TreeNode*  res;
+        TreeNode* res;
         while(q.size()>0){
             TreeNode* node = q.front();
             if(node->val == start) res = node;
@@ -53,11 +52,10 @@ public:
         }
         return res;
     }
-
     int amountOfTime(TreeNode* root, int start) {
         unordered_map<TreeNode*,TreeNode*> map;
-        TreeNode* target = bfsToMapParents(root,map,start);
-        int maxi = findMaxDistance(map,target);
+        TreeNode* target = bfsToMapParent(root,map,start);
+        int maxi = findDist(map,target);
         return maxi;
     }
 };
