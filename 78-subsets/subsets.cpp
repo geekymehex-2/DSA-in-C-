@@ -1,13 +1,15 @@
 class Solution {
 public:
-    void generate(int i,vector<int>& arr, vector<int> ans, vector<vector<int>>& power){
+    void generate(int i,vector<int>& arr, vector<int>& ans, vector<vector<int>>& power){
         if(i == arr.size()) {
-            power.push_back(ans);
+            vector<int> copy = ans;
+            power.push_back(copy);
             return;
         }
-        generate(i+1,arr,ans,power); // skip
-        ans.push_back(arr[i]);       // pick
+        ans.push_back(arr[i]); 
         generate(i+1,arr,ans,power); // pick
+        ans.pop_back();
+        generate(i+1,arr,ans,power); // skip
     }
     vector<vector<int>> subsets(vector<int>& arr) {
         vector<int> ans;
