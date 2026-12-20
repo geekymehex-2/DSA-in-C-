@@ -1,7 +1,7 @@
 class Solution {
 public:
     bool ans;
-    bool isValid(int ele,int row,int col,vector<vector<char>>& board){
+    bool isValid(char ele,int row,int col,vector<vector<char>>& board){
         // row
         for(int j=0;j<9;j++){
             if(j != col && board[row][j] == ele) return false;
