@@ -6,9 +6,7 @@ public:
         int i=0;
         int j=0;
         int cnt = 0;
-        int m = g.size();
-        int n = s.size();
-        while(i < m && j < n){
+        while(i < g.size() && j < s.size()){
             if(s[j] >= g[i]){
                 i++;
                 j++;
